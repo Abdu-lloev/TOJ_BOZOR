@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="CSS/main1.css">
+<title>TOJ-BOZOR — объявления</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #222;
+        background: #f5f5f5;
+    }
+    header {
+        background: #ff6a00;
+        color: white;
+        padding: 18px 5%;
+    }
+    .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    h1 { margin: 0; }
+    button {
+        border: 0;
+        border-radius: 7px;
+        padding: 11px 16px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+    .add-button {
+        background: white;
+        color: #e85e00;
+        font-weight: bold;
+    }
+    main {
+        width: min(1100px, 92%);
+        margin: 25px auto;
+    }
+    .search {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        font-size: 15px;
+    }
+    .categories {
+        display: flex;
+        gap: 9px;
+        overflow-x: auto;
+        padding: 5px 0 15px;
+    }
+    .category-button {
+        white-space: nowrap;
+        background: white;
+        border: 1px solid #ddd;
+    }
+    .category-button.active {
+        background: #ff6a00;
+        color: white;
+        border-color: #ff6a00;
+    }
+    h2 { margin-top: 20px; }
+    .listings {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+    }
+    .card {
+        background: white;
+        border-radius: 9px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px #00000012;
+    }
+    .photo {
+        height: 145px;
+        display: grid;
+        place-items: center;
+        background: #ffe5d2;
+        font-size: 55px;
+    }
+    .card-content { padding: 13px; }
+    .price {
+        color: #e85e00;
+        font-weight: bold;
+        font-size: 20px;
+        margin: 0 0 8px;
+    }
+    .card h3 { margin: 0 0 8px; }
+    .info {
+        color: #777;
+        font-size: 14px;
+    }
+    dialog {
+        width: min(450px, 92%);
+        border: 0;
+        border-radius: 10px;
+        padding: 22px;
+    }
+    dialog form {
+        display: grid;
+        gap: 12px;
+    }
+    dialog::backdrop { background: #0008; }
+    .form-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+    .submit-button {
+        background: #ff6a00;
+        color: white;
+    }
+    @media (max-width: 600px) {
+        .search { flex-direction: column; }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <h1>TOJ-BOZOR</h1>
+        <button class="add-button" id="openForm">＋ Разместить объявление</button>
+    </div>
+</header>
+<main>
+    <div class="search">
+        <input id="searchInput" type="search"
+               placeholder="Что ищете? Например: телефон, машина...">
+        <select id="categoryFilter">
+            <option value="">Все категории</option>
+        </select>
+    </div>
+    <div class="categories" id="categories"></div>
+    <h2>Свежие объявления</h2>
+    <div class="listings" id="listings"></div>
+</main>
+<dialog id="adDialog">
+    <h2>Новое объявление</h2>
+    <form id="adForm">
+        <input name="title" placeholder="Название объявления" required>
+        <input name="price" type="number" min="0" placeholder="Цена (сомони)" required>
+        <select name="category" id="formCategory" required></select>
+        <input name="city" placeholder="Город" required>
+        <textarea name="description" placeholder="Описание товара или услуги"></textarea>
+        <div class="form-buttons">
+            <button type="button" id="closeForm">Отмена</button>
+            <button class="submit-button" type="submit">Добавить</button>
+        </div>
+    </form>
+</dialog>
+<script>
+    const categoryNames = [
+        "Авто",
+        "Недвижимость",
+        "Путешествия",
+        "Для дома и дачи",
+        "Запчасти",
+        "Услуги",
+        "Электроника",
+        "Работа и подработка",
+        "Бизнес 360",
+        "Одежда, обувь, аксессуары",
+        "Всё для бизнеса",
+        "Оборудование",
+        "Помещения",
+        "Товары"
+    ];
+    const samples = [
+        {
+            title: "Смартфон в хорошем состоянии",
+            price: 1800,
+            category: "Электроника",
+            city: "Душанбе",
+            emoji: "📱"
+        },
+        {
+            title: "Велосипед, почти новый",
+            price: 950,
+            category: "Для дома и дачи",
+            city: "Худжанд",
+            emoji: "🚲"
+        },
+        {
+            title: "Продам автомобиль",
+            price: 85000,
+            category: "Авто",
+            city: "Душанбе",
+            emoji: "🚗"
+        }
+    ];
+    let ads = JSON.parse(localStorage.getItem("tojBozorAds") || "null") || samples;
+    let selectedCategory = "";
+    const categoriesBox = document.getElementById("categories");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const formCategory = document.getElementById("formCategory");
+    const listings = document.getElementById("listings");
+    const searchInput = document.getElementById("searchInput");
+    const dialog = document.getElementById("adDialog");
+    categoryNames.forEach(name => {
+        categoryFilter.add(new Option(name, name));
+        formCategory.add(new Option(name, name));
+        const button = document.createElement("button");
+        button.className = "category-button";
+        button.textContent = name;
+        button.addEventListener("click", () => {
+            selectedCategory = selectedCategory === name ? "" : name;
+            categoryFilter.value = selectedCategory;
+            renderCategories();
+            renderAds();
+        });
+        categoriesBox.appendChild(button);
+    });
+    function renderCategories() {
+        [...categoriesBox.children].forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.textContent === selectedCategory
+            );
+        });
+    }
+    function renderAds() {
+        const query = searchInput.value.toLowerCase().trim();
+        const category = categoryFilter.value;
+        const filtered = ads.filter(ad => {
+            const matchesText =
+                (ad.title + " " + ad.city).toLowerCase().includes(query);
+            const matchesCategory = !category || ad.category === category;
+            return matchesText && matchesCategory;
+        });
+        listings.innerHTML = "";
+        if (filtered.length === 0) {
+            listings.innerHTML = "<p>Объявлений не найдено.</p>";
+            return;
+        }
+        filtered.forEach(ad => {
+            const card = document.createElement("article");
+            card.className = "card";
+            card.innerHTML = `
+                <div class="photo">${ad.emoji || "📦"}</div>
+                <div class="card-content">
+                    <p class="price">${Number(ad.price).toLocaleString()} сомони</p>
+                    <h3></h3>
+                    <div class="info">${ad.category} · ${ad.city}</div>
+                    <p></p>
+                </div>
+            `;
+            card.querySelector("h3").textContent = ad.title;
+            card.querySelector(".card-content p:last-child").textContent =
+                ad.description || "";
+            listings.appendChild(card);
+        });
+    }
+    searchInput.addEventListener("input", renderAds);
+    categoryFilter.addEventListener("change", () => {
+        selectedCategory = categoryFilter.value;
+        renderCategories();
+        renderAds();
+    });
+    document.getElementById("openForm").addEventListener("click", () => {
+        dialog.showModal();
+    });
+    document.getElementById("closeForm").addEventListener("click", () => {
+        dialog.close();
+    });
+    document.getElementById("adForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        ads.unshift({
+            title: formData.get("title"),
+            price: Number(formData.get("price")),
+            category: formData.get("category"),
+            city: formData.get("city"),
+            description: formData.get("description"),
+            emoji: "📦"
+        });
+        localStorage.setItem("tojBozorAds", JSON.stringify(ads));
+        event.target.reset();
+        dialog.close();
+        renderAds();
+    });
+    renderCategories();
+    renderAds();
+</script>
+<script src="JS/javascript1.js"></script>
+</body>
+
+</html>
