@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Toj-bozor — платформаи хариду фурӯши Тоҷикистон">
+  <title>Toj-bozor — Бозори Тоҷикистон</title>
+  <link rel="stylesheet" href="CSS/main.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-content">
+    <a class="logo" href="#">
+      <span class="logo-icon">ТБ</span>
+      <span>Toj<span class="logo-accent">-bozor</span></span>
+    </a>
+
+    <nav class="navigation">
+      <a href="#categories">Категорияҳо</a>
+      <a href="#listings">Эълонҳо</a>
+      <a href="#services">Хизматрасонӣ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="loginBtn" class="btn btn-light">Ворид шудан</button>
+      <button id="logoutBtn" class="btn btn-light hidden">Баромадан</button>
+      <button id="addListingBtn" class="btn btn-primary">+ Эълон додан</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">БОЗОРИ ОНЛАЙНИ ТОҶИКИСТОН</span>
+      <h1>Ҳар чизе меҷӯед,<br><span>дар Toj-bozor пайдо кунед!</span></h1>
+      <p>Хариду фурӯши молу маҳсулот ва хизматрасонӣ дар тамоми Тоҷикистон.</p>
+
+      <form id="searchForm" class="search-panel">
+        <input id="searchInput" type="search" placeholder="Чӣ меҷӯед? Масалан: мошин, телефон...">
+        <select id="searchCity">
+          <option value="">Ҳамаи шаҳрҳо</option>
+          <option>Душанбе</option>
+          <option>Хуҷанд</option>
+          <option>Бохтар</option>
+          <option>Кӯлоб</option>
+          <option>Хоруғ</option>
+          <option>Истаравшан</option>
+          <option>Турсунзода</option>
+          <option>Ваҳдат</option>
+          <option>Панҷакент</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Ҷустуҷӯ</button>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong>Тоҷикистон</strong><span>Ҳамаи минтақаҳо</span></div>
+        <div><strong>Бепул</strong><span>3 эълони аввал</span></div>
+        <div><strong>24/7</strong><span>Ҳамеша дастрас</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ИНТИХОБИ ШУМО</span>
+          <h2>Категорияҳо</h2>
+        </div>
+        <p>Категорияи дилхоҳро интихоб кунед</p>
+      </div>
+
+      <div id="categoriesGrid" class="categories-grid">
+        <button class="category-card" data-category="real-estate">
+          <span class="category-icon">🏠</span><strong>Амволи ғайриманқул</strong><small>Хона, квартира, замин</small>
+        </button>
+        <button class="category-card" data-category="cars">
+          <span class="category-icon">🚗</span><strong>Автомобилҳо</strong><small>Мошинҳои наву истифодашуда</small>
+        </button>
+        <button class="category-card" data-category="auto-parts">
+          <span class="category-icon">⚙️</span><strong>Қисмҳои эҳтиётӣ</strong><small>Қисмҳои автомобил</small>
+        </button>
+        <button class="category-card" data-category="electronics">
+          <span class="category-icon">📱</span><strong>Электроника</strong><small>Телефон, компютер, техника</small>
+        </button>
+        <button class="category-card" data-category="jobs">
+          <span class="category-icon">💼</span><strong>Кор ва хизматрасонӣ</strong><small>Ҷойи кор ва мутахассисон</small>
+        </button>
+        <button class="category-card" data-category="clothing">
+          <span class="category-icon">👕</span><strong>Либос ва пойафзол</strong><small>Барои ҳама синну сол</small>
+        </button>
+        <button class="category-card" data-category="tourism">
+          <span class="category-icon">🏕️</span><strong>Сайёҳӣ ва истироҳат</strong><small>Меҳмонхона ва истироҳатгоҳ</small>
+        </button>
+        <button class="category-card" data-category="business">
+          <span class="category-icon">🏢</span><strong>Бизнес</strong><small>Фурӯш ва иҷораи бизнес</small>
+        </button>
+        <button class="category-card" data-category="gifts">
+          <span class="category-icon">🎁</span><strong>Тӯҳфаҳо</strong><small>Маҳсулоти гуногун</small>
+        </button>
+        <button class="category-card" data-category="animals">
+          <span class="category-icon">🐑</span><strong>Ҳайвонот</strong><small>Чорво ва ҳайвоноти хонагӣ</small>
+        </button>
+        <button class="category-card" data-category="other">
+          <span class="category-icon">📦</span><strong>Дигар молҳо</strong><small>Ҳамаи маҳсулоти дигар</small>
+        </button>
+      </div> bgnn
+    </div>
+  </section>
+
+  <section id="listings" class="section section-muted">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ПЕШНИҲОДҲОИ НАВ</span>
+          <h2>Эълонҳои охирин</h2>
+        </div>
+        <select id="sortListings" class="sort-select">
+          <option value="newest">Навтарин</option>
+          <option value="price_asc">Нарх: арзон ба гарон</option>
+          <option value="price_desc">Нарх: гарон ба арзон</option>
+        </select>
+      </div>
+
+      <div id="listingsGrid" class="listings-grid">
+        <div class="empty-state">
+          <span>📭</span>
+          <h3>Ҳоло эълон нест</h3>
+          <p>Аввалин эълонро шумо ҷойгир кунед.</p>
+        </div>
+      </div>
+
+      <p id="listingsMessage" class="message" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ИМКОНИЯТҲОИ МО</span>
+          <h2>Хизматрасониҳои иловагӣ</h2>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <span>⭐</span>
+          <h3>Эълони VIP</h3>
+          <p>Эълони худро бо имконияти махсус пешбарӣ кунед.</p>
+          <strong>50 сомонӣ</strong>
+        </article>
+        <article class="service-card">
+          <span>📸</span>
+          <h3>Пешбарӣ дар Instagram</h3>
+          <p>Дархост кунед, то эълонатон дар саҳифаи Instagram ҷойгир шавад.</p>
+          <strong>50 сомонӣ</strong>
+        </article>
+        <article class="service-card">
+          <span>💬</span>
+          <h3>Пешбарӣ дар WhatsApp</h3>
+          <p>Эълонатонро барои нашр дар гурӯҳи WhatsApp пешниҳод кунед.</p>
+          <strong>50 сомонӣ</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <a class="logo footer-logo" href="#">Toj<span class="logo-accent">-bozor</span></a>
+      <p>Бозори онлайн барои тамоми Тоҷикистон.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#categories">Категорияҳо</a>
+      <a href="#listings">Эълонҳо</a>
+      <a href="#services">Хизматрасонӣ</a>
+    </div>
+    <p>© <span id="currentYear"></span> Toj-bozor</p>
+  </div>
+</footer>
+
+<!-- Равзанаи воридшавӣ ва бақайдгирӣ -->
+<div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-content">
+    <button class="modal-close" data-close="authModal" aria-label="Пӯшидан">×</button>
+    <h2 id="authTitle">Ворид шудан</h2>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login">Воридшавӣ</button>
+      <button class="auth-tab" data-auth-tab="register">Бақайдгирӣ</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Рақами телефон</label>
+      <input name="phone" type="tel" placeholder="+992900000000" required>
+      <label>Парол</label>
+      <input name="password" type="password" required minlength="6">
+      <button class="btn btn-primary btn-full" type="submit">Ворид шудан</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label>Ному насаб</label>
+      <input name="name" type="text" required minlength="2">
+      <label>Рақами телефон</label>
+      <input name="phone" type="tel" placeholder="+992900000000" required>
+      <label>Парол</label>
+      <input name="password" type="password" required minlength="6">
+      <button class="btn btn-primary btn-full" type="submit">Сабти ном</button>
+    </form>
+    <p id="authMessage" class="message" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- Равзанаи илова кардани эълон -->
+<div id="listingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
+  <div class="modal-content modal-large">
+    <button class="modal-close" data-close="listingModal" aria-label="Пӯшидан">×</button>
+    <h2 id="listingTitle">Эълони нав илова кунед</h2>
+    <p class="form-note">3 эълони аввал ройгон аст. Эълонҳои баъдӣ 50 сомонӣ.</p>
+
+    <form id="listingForm">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Категория</label>
+          <select name="category" id="listingCategory" required>
+            <option value="">Интихоб кунед</option>
+            <option value="real-estate">Амволи ғайриманқул</option>
+            <option value="cars">Автомобилҳо</option>
+            <option value="auto-parts">Қисмҳои эҳтиётӣ</option>
+            <option value="electronics">Электроника</option>
+            <option value="jobs">Кор ва хизматрасонӣ</option>
+            <option value="clothing">Либос ва пойафзол</option>
+            <option value="tourism">Сайёҳӣ ва истироҳат</option>
+            <option value="business">Бизнес</option>
+            <option value="gifts">Тӯҳфаҳо</option>
+            <option value="animals">Ҳайвонот</option>
+            <option value="other">Дигар молҳо</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Зеркатегория</label>
+          <select name="subcategory" id="listingSubcategory">
+            <option value="">Аввал категорияро интихоб кунед</option>
+          </select>
+        </div>
+
+        <div class="form-field full-width">
+          <label>Номи эълон</label>
+          <input name="title" type="text" maxlength="120" required placeholder="Масалан: Toyota Camry 2018">
+        </div>
+
+        <div class="form-field">
+          <label>Нарх (сомонӣ)</label>
+          <input name="price" type="number" min="0" required placeholder="15000">
+        </div>
+
+        <div class="form-field">
+          <label>Шаҳр ё ноҳия</label>
+          <select name="city" required>
+            <option value="">Интихоб кунед</option>
+            <option>Душанбе</option>
+            <option>Хуҷанд</option>
+            <option>Бохтар</option>
+            <option>Кӯлоб</option>
+            <option>Хоруғ</option>
+            <option>Истаравшан</option>
+            <option>Турсунзода</option>
+            <option>Ваҳдат</option>
+            <option>Панҷакент</option>
+            <option>Дигар</option>
+          </select>
+        </div>
+
+        <div id="categoryFields" class="form-field full-width"></div>
+
+        <div class="form-field full-width">
+          <label>Суратҳои маҳсулот</label>
+          <input name="images" id="listingImages" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <small>То 5 сурат, формати JPG, PNG ё WEBP.</small>
+          <div id="imagePreview" class="image-preview"></div>
+        </div>
+
+        <div class="form-field full-width">
+          <label>Тавсифи эълон</label>
+          <textarea name="description" rows="5" maxlength="5000" required placeholder="Маълумоти пурра дар бораи маҳсулот..."></textarea>
+        </div>
+
+        <div class="form-field full-width">
+          <label>Рақами телефон барои тамос</label>
+          <input name="contactPhone" type="tel" placeholder="+992900000000" required>
+        </div>
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" name="vip">
+        Мехоҳам эълонамро VIP кунам — 50 сомонӣ
+      </label>
+
+      <button class="btn btn-primary btn-full" type="submit">Нашри эълон</button>
+      <p id="listingMessage" class="message" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Равзанаи маълумоти пардохт -->
+<div id="paymentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+  <div class="modal-content">
+    <button class="modal-close" data-close="paymentModal" aria-label="Пӯшидан">×</button>
+    <h2 id="paymentTitle">Пардохт</h2>
+    <p>Барои идома додан пардохти заруриро анҷом диҳед.</p>
+    <div id="paymentDetails"></div>
+    <p class="form-note">Пас аз пардохт, система бояд тасдиқи воқеии пардохтро аз сервери провайдер қабул кунад.</p>
+    <button id="paymentCloseBtn" class="btn btn-light btn-full" type="button">Пӯшидан</button>
+  </div>
+</div>
+
+<script src="JS/javascript.js" defer></script>
+</body>
+</html>
